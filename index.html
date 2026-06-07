@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAD50lEQVR4nO1bO0szQRS9s1nIAxSDdiISCwsRRCSFIAQrwUKCoFiKiFb+ChEFa8HW/AALG7HwF8TCwkAQRSMigiwqRtDdnT1foTPs5mEU9vFtsgcuJLOPuefcMzO7E8Lob8Afzw8KzM0Tw0K6GX7kqLS4OOzkiVpwaKZOOxBvhDq+dQ5gjLUreaIGha1VpJ3J2yF5t5oD2h52ATql+kQ2rkptQwcBRNEQiARg1Jn2l+h4B0QCBJ1A0IgECDqBoBEJEHQCQSMSIOgEGGPE2K+38Nzvn6InwYA6Vr66Hh8fp9HRUUebr3n43qPo+Jvs2toara6uOtr8BvwOxhgYY0gkEnh8fMTl5SUURcH3fqTf4Q9Ze6iqCsYY8vk8AMCyLGSzWcex2vAqP889B6AuOOcEgNbX14noayVYWloiAGSaZsNrvILnq0AmkyHDMEjTNFJVlTjnpOs6jYyM0NnZGamqSowxurm5oVwuR5+fn3JZNAyDenp6yDRNuru7I8aYJ2J4Y63vMT0/P49yuYxqtYqHhwfc3t7i+voamqZJ+wu8vb3h9fUVLy8veH5+BuccxWIRExMTYIxBUZRwzQFi7Pb396NQKOAn2IUQ2N/fRzqddtwrVAIIJ4jP+XwelUoFAGCaZh1hzjkA4OrqCrOzsw3vEToBRPVisRiICOl0Gufn5w7CQhDLsnB4eIje3l4QEWKxmOdLoy9PHmLiUhSFMpkMDQ4OkmVZxBgjzjlxzuX3crlMmqZRPB6Xq4Xn+XkdwgHxeBwXFxey4nYHGIYBy7JQKpV8qbwtvO9EVVUQEXZ2diRZMQfs7e1he3tbCqHrOoaHh7/s6e3Y90cAMfYnJyfBOYeu65L81taWPG9lZQXv7+8AgOXlZflUGGoBhPUTiQRKpRI455L8xsaGFEgQzWazuL+/x8nJiUO80AogiO3u7sq1/uPjA4uLi47j9s8DAwMoFAro6+uTIoZSAFG9qakpWXVN0zA9PV1HvvYaRVGQSqX8qL43Agjrp1IpOetXKhWMjY01JS/Cp4nPWwEEwc3NTQBAsVjE0NBQS/J2AUMrgLBxLpcDAJyenqK7u9tx7D8L924m3ti6urpQrVZxfHyMZDL5P5N3VwBB8uDgAEdHR9LKAYzrX4dr7wKKohDnnGZmZujp6Ynm5uZku2VZbnXjCVyzfzKZxMLCgqPNrft7Fa5uidmr7dX2ldtwfU9Q7OeFgTxR9NNY8D+OBo1IgKATCBqRAPSHPxi1IVjkgKATCBpCgE4cBozI6YBOEiH6z5BArQCd4AIHx0YOaGcR6ri1ItsuL0pNebaaA9rBDT9y+CvBsDji17z+AfTvPvrsX3VHAAAAAElFTkSuQmCC">
+<title>Avaliação de Leads</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f4;--bg3:#eeece8;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#9a9a9a;
+  --border:rgba(0,0,0,0.10);--border2:rgba(0,0,0,0.18);
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#1c1c1c;--bg2:#252525;--bg3:#2e2e2e;--text:#f0f0f0;--text2:#a0a0a0;--text3:#666;--border:rgba(255,255,255,0.10);--border2:rgba(255,255,255,0.18)}
+  .b-above{background:#173404!important;color:#C0DD97!important}
+  .b-avg{background:#412402!important;color:#FAC775!important}
+  .b-below{background:#501313!important;color:#F7C1C1!important}
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;padding:2rem 1.5rem}
+.container{max-width:1300px;margin:0 auto}
+header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px}
+header h1{font-size:18px;font-weight:600}
+.btn-add{padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text)}
+.btn-add:hover{background:var(--bg2)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:1.5rem}
+.sc{background:var(--bg);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--border)}
+.sc-label{font-size:11px;color:var(--text2);margin-bottom:4px}
+.sc-val{font-size:22px;font-weight:600;color:var(--text)}
+.sc-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.tbl-card{background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:1050px}
+thead th{background:var(--bg2);font-size:11px;font-weight:600;color:var(--text2);padding:10px 12px;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap;text-transform:uppercase;letter-spacing:0.04em}
+thead th:first-child{text-align:left;padding-left:16px;min-width:150px}
+thead th:last-child{width:40px}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg2)}
+td{padding:9px 12px;text-align:center;vertical-align:middle;white-space:nowrap}
+td:first-child{text-align:left;padding-left:16px}
+input.name-input{font-size:13px;font-weight:500;color:var(--text);background:transparent;border:none;border-bottom:1px dashed var(--border2);padding:2px 4px;width:130px;outline:none}
+input.name-input:focus{border-bottom:1.5px solid #378ADD;background:var(--bg2);border-radius:4px 4px 0 0}
+select.pts{background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:4px 6px;font-size:13px;color:var(--text);cursor:pointer;width:56px}
+.score-wrap{display:flex;align-items:center;gap:8px;justify-content:center}
+.bar-bg{width:50px;height:5px;border-radius:3px;background:var(--border);overflow:hidden;flex-shrink:0}
+.bar-fill{height:100%;border-radius:3px;transition:width 0.3s}
+.score-num{font-weight:600;font-size:13px;color:var(--text);min-width:38px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-above{background:#EAF3DE;color:#27500A}
+.b-avg{background:#FAEEDA;color:#633806}
+.b-below{background:#FCEBEB;color:#791F1F}
+.avg-cell{font-weight:600;font-size:12px;color:var(--text2)}
+.del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px;padding:3px 8px;border-radius:4px}
+.del:hover{background:#FCEBEB;color:#791F1F}
+tfoot td{background:var(--bg2);font-size:11px;color:var(--text2);padding:8px 12px;white-space:nowrap;border-top:1px solid var(--border);font-weight:600}
+tfoot td:first-child{padding-left:16px}
+.legend{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+/* Lock screen */
+.lock-screen{position:fixed;inset:0;background:var(--bg3);display:flex;align-items:center;justify-content:center;z-index:9999}
+.lock-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem 2rem;width:300px}
+.lock-logo{width:80px;height:80px;border-radius:18px;overflow:hidden;margin:0 auto 16px auto;display:block}
+.lock-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.lock-title{font-size:16px;font-weight:600;color:var(--text);text-align:center;margin-bottom:6px}
+.lock-sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:20px}
+.lock-input{display:block;width:100%;padding:10px 14px;font-size:14px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);outline:none;text-align:center;letter-spacing:0.15em;margin-bottom:8px}
+.lock-input:focus{border-color:#378ADD}
+.lock-btn{display:block;width:100%;padding:10px;font-size:14px;font-weight:600;cursor:pointer;background:var(--text);color:var(--bg);border:none;border-radius:var(--radius);margin-top:8px}
+.lock-btn:hover{opacity:0.85}
+.lock-error{font-size:12px;color:#791F1F;min-height:16px;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lock-screen">
+  <div class="lock-card">
+    <div class="lock-logo"><img src="data:image/png;base64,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" alt="logo"></div>
+    <div class="lock-title">Avaliação de Leads</div>
+    <div class="lock-sub">Digite a senha para continuar</div>
+    <input class="lock-input" type="password" id="pwd-input" placeholder="••••••••">
+    <button class="lock-btn" id="pwd-btn">Entrar</button>
+    <div class="lock-error" id="pwd-error"></div>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h1>Avaliação de Leads</h1>
+    <button class="btn-add" id="btn-add">+ Adicionar lead</button>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="tbl-card">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding-left:16px">Lead</th>
+          <th>Experiência</th>
+          <th>Conteúdo</th>
+          <th>Estrutura</th>
+          <th>Audiência</th>
+          <th>Fenótipo</th>
+          <th>Nicho</th>
+          <th style="min-width:130px">Pontuação</th>
+          <th style="min-width:55px">Média</th>
+          <th style="min-width:135px">Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+      <tfoot id="tfoot"></tfoot>
+    </table>
+  </div>
+  <div class="legend">
+    <span class="legend-item"><span class="badge b-above">Acima da média</span> &gt; 3.5</span>
+    <span class="legend-item"><span class="badge b-avg">Na média</span> entre 2.5 e 3.5</span>
+    <span class="legend-item"><span class="badge b-below">Abaixo da média</span> &lt; 2.5</span>
+  </div>
+</div>
+
+<script>
+var SENHA = '$OnlyLiers2023';
+var COLS  = ['exp','cnt','est','aud','fen','nic'];
+var MAX   = 30;
+var nid   = 1;
+
+// ---- Auth ----
+if(sessionStorage.getItem('auth')==='1'){
+  document.getElementById('lock-screen').style.display='none';
+}
+function tryUnlock(){
+  if(document.getElementById('pwd-input').value===SENHA){
+    sessionStorage.setItem('auth','1');
+    document.getElementById('lock-screen').style.display='none';
+    document.getElementById('pwd-error').textContent='';
+  } else {
+    document.getElementById('pwd-error').textContent='Senha incorreta. Tente novamente.';
+    document.getElementById('pwd-input').value='';
+    document.getElementById('pwd-input').focus();
+  }
+}
+document.getElementById('pwd-btn').addEventListener('click',tryUnlock);
+document.getElementById('pwd-input').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock();});
+
+// ---- Data ----
+function loadLeads(){
+  try{
+    var d=JSON.parse(localStorage.getItem('leads_data')||'{"leads":[],"nid":1}');
+    nid=d.nid||1;
+    return d.leads||[];
+  }catch(e){return [];}
+}
+function saveLeads(leads){
+  localStorage.setItem('leads_data',JSON.stringify({leads:leads,nid:nid}));
+}
+
+var leads=loadLeads();
+
+// ---- Calc ----
+function score(l){return COLS.reduce(function(s,c){return s+(l[c]||1);},0);}
+function indAvg(l){return score(l)/COLS.length;}
+function colAvg(c){
+  if(!leads.length)return '-';
+  return (leads.reduce(function(s,l){return s+(l[c]||1);},0)/leads.length).toFixed(1);
+}
+function globalAvg(){
+  if(!leads.length)return 0;
+  return leads.reduce(function(s,l){return s+indAvg(l);},0)/leads.length;
+}
+function barColor(s){
+  var p=s/MAX;
+  if(p>=0.7)return '#639922';
+  if(p>=0.4)return '#BA7517';
+  return '#E24B4A';
+}
+function badge(a){
+  if(a>3.5) return '<span class="badge b-above">Acima da média</span>';
+  if(a>=2.5)return '<span class="badge b-avg">Na média</span>';
+  return '<span class="badge b-below">Abaixo da média</span>';
+}
+function mkSel(id,c,val){
+  var o='';
+  for(var v=1;v<=5;v++) o+='<option value="'+v+'"'+(v==val?' selected':'')+'>'+v+'</option>';
+  return '<select class="pts" data-id="'+id+'" data-col="'+c+'">'+o+'</select>';
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ---- Render ----
+function render(){
+  var html='';
+  leads.forEach(function(l){
+    var s=score(l); var ia=indAvg(l); var pct=Math.round(s/MAX*100);
+    html+='<tr>';
+    html+='<td><input class="name-input" data-id="'+l.id+'" value="'+esc(l.nome)+'" placeholder="Nome do lead"></td>';
+    COLS.forEach(function(c){html+='<td>'+mkSel(l.id,c,l[c]||1)+'</td>';});
+    html+='<td><div class="score-wrap"><div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%;background:'+barColor(s)+'"></div></div><span class="score-num">'+s+' pts</span></div></td>';
+    html+='<td class="avg-cell">'+ia.toFixed(1)+'</td>';
+    html+='<td>'+badge(ia)+'</td>';
+    html+='<td><button class="del" data-id="'+l.id+'">✕</button></td>';
+    html+='</tr>';
+  });
+  document.getElementById('tbody').innerHTML=html;
+
+  if(leads.length){
+    var fc='<tr><td>Média por critério</td>';
+    COLS.forEach(function(c){fc+='<td>'+colAvg(c)+'</td>';});
+    fc+='<td colspan="3"></td><td></td></tr>';
+    document.getElementById('tfoot').innerHTML=fc;
+  } else {
+    document.getElementById('tfoot').innerHTML='<tr><td colspan="11" style="text-align:center;padding:2rem;color:var(--text3)">Nenhum lead cadastrado. Clique em "+ Adicionar lead" para começar.</td></tr>';
+  }
+
+  renderStats();
+  bindEvents();
+}
+
+function renderStats(){
+  var ga=globalAvg();
+  var acima=leads.filter(function(l){return indAvg(l)>3.5;}).length;
+  var namedia=leads.filter(function(l){return indAvg(l)>=2.5&&indAvg(l)<=3.5;}).length;
+  var abaixo=leads.filter(function(l){return indAvg(l)<2.5;}).length;
+  var pct=function(n){return leads.length?Math.round(n/leads.length*100):0;};
+  document.getElementById('stats').innerHTML=
+    '<div class="sc"><div class="sc-label">Total de leads</div><div class="sc-val">'+leads.length+'</div></div>'+
+    '<div class="sc"><div class="sc-label">Média geral do grupo</div><div class="sc-val">'+ga.toFixed(1)+'</div><div class="sc-sub">escala 1–5</div></div>'+
+    '<div class="sc"><div class="sc-label">Acima da média</div><div class="sc-val" style="color:#3B6D11">'+acima+'</div><div class="sc-sub">'+pct(acima)+'% do total</div></div>'+
+    '<div class="sc"><div class="sc-label">Na média</div><div class="sc-val" style="color:#633806">'+namedia+'</div><div class="sc-sub">'+pct(namedia)+'% do total</div></div>'+
+    '<div class="sc"><div class="sc-label">Abaixo da média</div><div class="sc-val" style="color:#791F1F">'+abaixo+'</div></div>';
+}
+
+function bindEvents(){
+  document.querySelectorAll('input.name-input').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var l=leads.find(function(x){return x.id==inp.dataset.id;});
+      if(l){l.nome=inp.value;saveLeads(leads);renderStats();}
+    });
+  });
+  document.querySelectorAll('select.pts').forEach(function(sel){
+    sel.addEventListener('change',function(){
+      var l=leads.find(function(x){return x.id==sel.dataset.id;});
+      if(l){l[sel.dataset.col]=parseInt(sel.value);saveLeads(leads);render();}
+    });
+  });
+  document.querySelectorAll('button.del').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(confirm('Remover este lead?')){
+        leads=leads.filter(function(l){return l.id!=btn.dataset.id;});
+        saveLeads(leads);render();
+      }
+    });
+  });
+}
+
+document.getElementById('btn-add').addEventListener('click',function(){
+  leads.push({id:String(nid++),nome:'',exp:1,cnt:1,est:1,aud:1,fen:1,nic:1});
+  saveLeads(leads);
+  render();
+  setTimeout(function(){
+    var inputs=document.querySelectorAll('input.name-input');
+    if(inputs.length)inputs[inputs.length-1].focus();
+  },50);
+});
+
+render();
+</script>
+</body>
+</html>
